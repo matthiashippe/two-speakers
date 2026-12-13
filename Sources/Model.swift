@@ -94,18 +94,18 @@ final class Model: ObservableObject {
   func calibrate() async {
     guard router.isRunning else { return }
     guard await AVCaptureDevice.requestAccess(for: .audio) else {
-      phase = .failed(String(localized: "Zum Abgleichen braucht die App das Mikrofon. Erlaube es unter Systemeinstellungen › Datenschutz › Mikrofon."))
+      phase = .failed(String(localized: "To sync, the app needs the microphone. Allow it in System Settings › Privacy & Security › Microphone."))
       return
     }
     phase = .calibrating
     let attempts = 4
     let recorder = MicRecorder()
     guard await audioFlows(within: 20) else {
-      phase = .failed(String(localized: "Die Boxen nehmen keinen Ton an. Schalte sie aus und wieder ein."))
+      phase = .failed(String(localized: "The speakers don't take any sound. Turn them off and on again."))
       return
     }
     do { try recorder.start(seconds: 4 + Double(attempts) * (Calibration.duration + 25)) } catch {
-      phase = .failed(String(localized: "Das Mikrofon lässt sich nicht starten."))
+      phase = .failed(String(localized: "The microphone doesn't start."))
       return
     }
     // Measure at a fixed level so a quietly set volume doesn't hide the chirps from the microphone.
@@ -144,9 +144,9 @@ final class Model: ObservableObject {
       applyDelays()
       phase = .synced(result)
     case .drifting:
-      phase = .failed(String(localized: "Die Boxen laufen noch auseinander. Warte eine Minute und gleich dann neu ab."))
+      phase = .failed(String(localized: "The speakers are still drifting apart. Wait a minute, then sync again."))
     case .notHeard:
-      phase = .failed(String(localized: "Das Mikrofon hat nicht beide Boxen gehört. Stell sie näher an den Mac oder dreh lauter und gleich neu ab."))
+      phase = .failed(String(localized: "The microphone didn't hear both speakers. Move them closer to the Mac or turn them up, then sync again."))
     }
   }
 

@@ -1,1 +1,26 @@
-/* German is the development language: the keys are the texts. */
+/* English is the development language; these are the German texts. */
+"Plays your Mac's sound on two Bluetooth speakers at once." = "Spielt den Ton vom Mac auf zwei Bluetooth-Boxen gleichzeitig.";
+"Connect two Bluetooth speakers to your Mac." = "Verbinde zwei Bluetooth-Boxen mit dem Mac.";
+"Open Bluetooth Settings" = "Bluetooth-Einstellungen öffnen";
+"Speaker %lld" = "Box %lld";
+"not connected" = "nicht verbunden";
+"waits %@ ms" = "wartet %@ ms";
+"Turn On" = "Einschalten";
+"Turn Off" = "Ausschalten";
+"Once you turn it on, the app measures the delay between the speakers by itself." = "Nach dem Einschalten misst die App den Versatz von selbst.";
+"Starting …" = "Starte …";
+"Syncing the speakers. Please keep quiet for a moment." = "Gleiche die Boxen ab. Bitte kurz leise sein.";
+"Both speakers play in sync" = "Beide Boxen spielen gleichzeitig";
+"Speaker %lld was %@ ms behind. Speaker %lld now waits just as long." = "Box %1$lld war %2$@ ms später. Box %3$lld wartet jetzt genau so lange.";
+"Sync Again" = "Neu abgleichen";
+"Fine-Tuning" = "Feinjustierung";
+"Still hear an echo? Move the slider until it's gone." = "Hörst du noch ein Echo? Schieb den Regler, bis es weg ist.";
+"Volume" = "Lautstärke";
+"To sync, the app needs the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "Zum Abgleichen braucht die App das Mikrofon. Erlaube es unter Systemeinstellungen › Datenschutz › Mikrofon.";
+"The speakers don't take any sound. Turn them off and on again." = "Die Boxen nehmen keinen Ton an. Schalte sie aus und wieder ein.";
+"The microphone doesn't start." = "Das Mikrofon lässt sich nicht starten.";
+"The speakers are still drifting apart. Wait a minute, then sync again." = "Die Boxen laufen noch auseinander. Warte eine Minute und gleich dann neu ab.";
+"The microphone didn't hear both speakers. Move them closer to the Mac or turn them up, then sync again." = "Das Mikrofon hat nicht beide Boxen gehört. Stell sie näher an den Mac oder dreh lauter und gleich neu ab.";
+"The Mac's sound can't be captured (error %lld)." = "Der Mac-Ton lässt sich nicht abgreifen (Fehler %lld).";
+"The speakers can't be combined (error %lld)." = "Die Boxen lassen sich nicht zusammenschalten (Fehler %lld).";
+"Playback doesn't start (error %lld)." = "Die Wiedergabe startet nicht (Fehler %lld).";

@@ -17,7 +17,7 @@ enum Snapshots {
       ("off", Model(preview: speakers, phase: .off)),
       ("calibrating", Model(preview: speakers, phase: .calibrating)),
       ("synced", Model(preview: speakers, phase: .synced(synced), measuredMs: synced.offsetMs)),
-      ("failed", Model(preview: speakers, phase: .failed(String(localized: "Das Mikrofon hat nicht beide Boxen gehört. Stell sie näher an den Mac oder dreh lauter und gleich neu ab."))))
+      ("failed", Model(preview: speakers, phase: .failed(String(localized: "The microphone didn't hear both speakers. Move them closer to the Mac or turn them up, then sync again."))))
     ]
     for (appearance, suffix) in [(NSAppearance.Name.aqua, "light"), (.darkAqua, "dark")] {
       for (name, model) in states {

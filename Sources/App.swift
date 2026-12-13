@@ -37,7 +37,7 @@ struct ContentView: View {
       VStack(spacing: 10) {
         AppIcon().frame(width: 72, height: 72)
         Text("Zwei Boxen").font(.largeTitle.weight(.bold))
-        Text("Spielt den Ton vom Mac auf zwei Bluetooth-Boxen gleichzeitig.")
+        Text("Plays your Mac's sound on two Bluetooth speakers at once.")
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
       }
@@ -50,8 +50,8 @@ struct ContentView: View {
 
       if model.pair == nil {
         VStack(spacing: 12) {
-          Text("Verbinde zwei Bluetooth-Boxen mit dem Mac.")
-          Button("Bluetooth-Einstellungen öffnen") {
+          Text("Connect two Bluetooth speakers to your Mac.")
+          Button("Open Bluetooth Settings") {
             NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.BluetoothSettings")!)
           }
           .controlSize(.large)
@@ -85,16 +85,16 @@ struct SpeakerCard: View {
         .font(.system(size: 36))
         .foregroundStyle(speaker == nil ? AnyShapeStyle(.tertiary) : AnyShapeStyle(Color.accentColor))
         .padding(.bottom, 4)
-      Text("Box \(number)").font(.headline)
+      Text("Speaker \(number)").font(.headline)
       Group {
-        if let name = speaker?.name { Text(verbatim: name) } else { Text("nicht verbunden") }
+        if let name = speaker?.name { Text(verbatim: name) } else { Text("not connected") }
       }
       .font(.subheadline)
       .foregroundStyle(.secondary)
       .lineLimit(1)
 
       let waits = (delayMs ?? 0) >= 0.05
-      Text("wartet \((delayMs ?? 0).formatted(.number.precision(.fractionLength(1)))) ms")
+      Text("waits \((delayMs ?? 0).formatted(.number.precision(.fractionLength(1)))) ms")
         .font(.caption.weight(.medium))
         .monospacedDigit()
         .padding(.horizontal, 8)
@@ -148,14 +148,14 @@ struct PowerButton: View {
   var body: some View {
     if model.isOn {
       Button(action: model.turnOff) {
-        Label("Ausschalten", systemImage: "power").frame(maxWidth: .infinity)
+        Label("Turn Off", systemImage: "power").frame(maxWidth: .infinity)
       }
       .buttonStyle(.bordered)
       .controlSize(.extraLarge)
       .accessibilityIdentifier("power")
     } else {
       Button(action: model.turnOn) {
-        Label("Einschalten", systemImage: "power").frame(maxWidth: .infinity)
+        Label("Turn On", systemImage: "power").frame(maxWidth: .infinity)
       }
       .buttonStyle(.borderedProminent)
       .controlSize(.extraLarge)
@@ -171,15 +171,15 @@ struct StatusView: View {
     Group {
       switch model.phase {
       case .off:
-        Text("Nach dem Einschalten misst die App den Versatz von selbst.")
+        Text("Once you turn it on, the app measures the delay between the speakers by itself.")
           .foregroundStyle(.secondary)
       case .starting:
-        Label { Text("Starte …") } icon: { ProgressView().controlSize(.small) }
+        Label { Text("Starting …") } icon: { ProgressView().controlSize(.small) }
       case .calibrating:
-        Label { Text("Gleiche die Boxen ab. Bitte kurz leise sein.") } icon: { ProgressView().controlSize(.small) }
+        Label { Text("Syncing the speakers. Please keep quiet for a moment.") } icon: { ProgressView().controlSize(.small) }
       case .synced(let result):
         VStack(spacing: 4) {
-          Text("Beide Boxen spielen gleichzeitig").font(.title3.weight(.semibold))
+          Text("Both speakers play in sync").font(.title3.weight(.semibold))
           Text(Self.describe(result)).foregroundStyle(.secondary)
         }
       case .failed(let message):
@@ -194,7 +194,7 @@ struct StatusView: View {
   static func describe(_ result: Calibration.Result) -> String {
     let ms = abs(result.offsetMs).formatted(.number.precision(.fractionLength(1)))
     let (later, earlier) = result.offsetMs >= 0 ? (2, 1) : (1, 2)
-    return String(localized: "Box \(later) war \(ms) ms später. Box \(earlier) wartet jetzt genau so lange.")
+    return String(localized: "Speaker \(later) was \(ms) ms behind. Speaker \(earlier) now waits just as long.")
   }
 }
 
@@ -206,7 +206,7 @@ struct Controls: View {
       Button {
         Task { await model.calibrate() }
       } label: {
-        Label("Neu abgleichen", systemImage: "waveform").frame(maxWidth: .infinity)
+        Label("Sync Again", systemImage: "waveform").frame(maxWidth: .infinity)
       }
       .controlSize(.large)
       .accessibilityIdentifier("calibrate")
@@ -216,7 +216,7 @@ struct Controls: View {
 
       VStack(alignment: .leading, spacing: 6) {
         HStack {
-          Text("Feinjustierung")
+          Text("Fine-Tuning")
           Spacer()
           Text(verbatim: model.fineTuneMs.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always())) + " ms")
             .monospacedDigit()
@@ -224,7 +224,7 @@ struct Controls: View {
         }
         // A stepped Slider draws a tick for every step on macOS, so round in the binding instead.
         Slider(value: Binding(get: { model.fineTuneMs }, set: { model.fineTuneMs = ($0 * 2).rounded() / 2 }), in: -20...20)
-        Text("Hörst du noch ein Echo? Schieb den Regler, bis es weg ist.")
+        Text("Still hear an echo? Move the slider until it's gone.")
           .font(.caption)
           .foregroundStyle(.secondary)
       }
@@ -232,7 +232,7 @@ struct Controls: View {
       Divider()
 
       VStack(alignment: .leading, spacing: 6) {
-        Text("Lautstärke")
+        Text("Volume")
         HStack {
           Image(systemName: "speaker.fill").foregroundStyle(.secondary)
           Slider(value: $model.volume, in: 0...1)

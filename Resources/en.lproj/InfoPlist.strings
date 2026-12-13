@@ -1,2 +1,0 @@
-"NSMicrophoneUsageDescription" = "To sync, the app briefly listens for when the sound comes out of each speaker.";
-"NSAudioCaptureUsageDescription" = "The app plays your Mac's sound on both speakers.";

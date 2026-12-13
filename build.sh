@@ -25,14 +25,15 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
   <key>CFBundleExecutable</key><string>ZweiBoxen</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>de</string></array>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>2</string>
   <key>LSMinimumSystemVersion</key><string>14.2</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSMicrophoneUsageDescription</key><string>Zum Abgleichen hört die App kurz zu, wann der Ton aus jeder Box kommt.</string>
-  <key>NSAudioCaptureUsageDescription</key><string>Die App spielt den Ton vom Mac auf beiden Boxen ab.</string>
+  <key>NSMicrophoneUsageDescription</key><string>To sync, the app briefly listens for when the sound comes out of each speaker.</string>
+  <key>NSAudioCaptureUsageDescription</key><string>The app plays your Mac's sound on both speakers.</string>
 </dict>
 </plist>
 PLIST

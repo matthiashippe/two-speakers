@@ -44,9 +44,9 @@ enum RouterError: LocalizedError {
   case tap(OSStatus), aggregate(OSStatus), ioProc(OSStatus)
   var errorDescription: String? {
     switch self {
-    case .tap(let s): String(localized: "Der Mac-Ton lässt sich nicht abgreifen (Fehler \(Int(s))).")
-    case .aggregate(let s): String(localized: "Die Boxen lassen sich nicht zusammenschalten (Fehler \(Int(s))).")
-    case .ioProc(let s): String(localized: "Die Wiedergabe startet nicht (Fehler \(Int(s))).")
+    case .tap(let s): String(localized: "The Mac's sound can't be captured (error \(Int(s))).")
+    case .aggregate(let s): String(localized: "The speakers can't be combined (error \(Int(s))).")
+    case .ioProc(let s): String(localized: "Playback doesn't start (error \(Int(s))).")
     }
   }
 }
