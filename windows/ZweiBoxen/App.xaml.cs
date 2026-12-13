@@ -37,7 +37,7 @@ public partial class App : Application
         catch (Exception ex)
         {
             Log.Error("Start", ex);
-            MessageBox.Show($"Zwei Boxen kann nicht starten. Die Einzelheiten stehen in {Log.FilePath}.", "Zwei Boxen");
+            MessageBox.Show(string.Format(Strings.CantStart, Log.FilePath), "Zwei Boxen");
             Shutdown();
             return;
         }

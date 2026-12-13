@@ -51,7 +51,7 @@ sealed class AudioTakeover : IDisposable
             foreach (var w in wanted) Try("Set default", () => PolicyConfig.SetDefault(w.DeviceId, w.Role));
             // The sound settings only set these two roles, so the hint below can't fix Communications.
             if (wanted.Any(w => w.Flow == DataFlow.Render && w.Role != Role.Communications && Devices.DefaultId(enumerator, w.Flow, w.Role) != w.DeviceId))
-                throw new Problem($"Die Tonausgabe lässt sich nicht umstellen. Wähle in den Soundeinstellungen bei „Ausgabe“ das Gerät „{sink.Device.FriendlyName}“ und schalte dann neu ein.", "ms-settings:sound");
+                throw new Problem(string.Format(Strings.OutputNotSwitched, sink.Device.FriendlyName), "ms-settings:sound");
             foreach (var speaker in speakers) speaker.Device.AudioEndpointVolume.Mute = false;
             sink.Device.AudioEndpointVolume.NotificationGuid = Guid.NewGuid();
             sink.Device.AudioEndpointVolume.OnVolumeNotification += OnSinkVolume;

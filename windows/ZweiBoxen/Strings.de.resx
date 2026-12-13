@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tagline" xml:space="preserve">
+    <value>Spielt den Ton vom PC auf zwei Bluetooth-Boxen gleichzeitig.</value>
+  </data>
+  <data name="Speaker" xml:space="preserve">
+    <value>Box {0}</value>
+  </data>
+  <data name="NotConnected" xml:space="preserve">
+    <value>nicht verbunden</value>
+  </data>
+  <data name="PlaySoundOn" xml:space="preserve">
+    <value>Ton auf {0} abspielen</value>
+  </data>
+  <data name="IdentifyHint" xml:space="preserve">
+    <value>Klick auf eine Box, um zu hören, welche es ist.</value>
+  </data>
+  <data name="ConnectSpeakers" xml:space="preserve">
+    <value>Verbinde zwei Bluetooth-Boxen mit dem PC.</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>Bluetooth-Einstellungen öffnen</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>Einschalten</value>
+  </data>
+  <data name="TurnOff" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="Starting" xml:space="preserve">
+    <value>Starte …</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Gleiche die Boxen ab. Bitte kurz leise sein.</value>
+  </data>
+  <data name="InSync" xml:space="preserve">
+    <value>Beide Boxen spielen gleichzeitig</value>
+  </data>
+  <data name="SyncResult" xml:space="preserve">
+    <value>Box {0} war {1:0.0} ms später. Box {2} wartet jetzt genau so lange.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data name="SyncAgain" xml:space="preserve">
+    <value>Neu abgleichen</value>
+  </data>
+  <data name="FineTuning" xml:space="preserve">
+    <value>Feinjustierung</value>
+  </data>
+  <data name="EchoHint" xml:space="preserve">
+    <value>Hörst du noch ein Echo? Schieb den Regler, bis es weg ist.</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>Lautstärke</value>
+  </data>
+  <data name="OpenLog" xml:space="preserve">
+    <value>Protokoll öffnen</value>
+  </data>
+  <data name="CantStart" xml:space="preserve">
+    <value>Zwei Boxen kann nicht starten. Die Einzelheiten stehen in {0}.</value>
+  </data>
+  <data name="MicrophoneBlocked" xml:space="preserve">
+    <value>Zwei Boxen hört über das Mikrofon nichts. Erlaube in den Einstellungen, dass Desktop-Apps das Mikrofon benutzen dürfen, und gleiche dann neu ab.</value>
+  </data>
+  <data name="NoSink" xml:space="preserve">
+    <value>Zwei Boxen braucht einen Tonausgang im PC, zum Beispiel die eingebauten Lautsprecher. Steck Kopfhörer in die Kopfhörerbuchse und schalte dann ein.</value>
+  </data>
+  <data name="SinkLost" xml:space="preserve">
+    <value>Der Tonausgang im PC ist nicht mehr da. Drück noch mal auf „Einschalten“.</value>
+  </data>
+  <data name="SomethingFailed" xml:space="preserve">
+    <value>Etwas hat nicht geklappt. Schalte bitte neu ein.</value>
+  </data>
+  <data name="Drifting" xml:space="preserve">
+    <value>Die Boxen laufen noch auseinander. Warte eine Minute und gleich dann neu ab.</value>
+  </data>
+  <data name="NotHeard" xml:space="preserve">
+    <value>Das Mikrofon hat nicht beide Boxen gehört. Stell sie näher an den PC oder dreh lauter und gleich neu ab.</value>
+  </data>
+  <data name="NoMicrophone" xml:space="preserve">
+    <value>Kein Mikrofon gefunden. Schließ ein Mikrofon oder eine Webcam an und gleiche dann neu ab.</value>
+  </data>
+  <data name="SpeakerSilent" xml:space="preserve">
+    <value>Box {0} nimmt keinen Ton an. Schalte sie aus und wieder ein.</value>
+  </data>
+  <data name="SpeakersSilent" xml:space="preserve">
+    <value>Die Boxen nehmen keinen Ton an. Schalte sie aus und wieder ein.</value>
+  </data>
+  <data name="MicrophoneFailed" xml:space="preserve">
+    <value>Das Mikrofon lässt sich nicht starten.</value>
+  </data>
+  <data name="DirectPlayer" xml:space="preserve">
+    <value>{0} spielt direkt auf Box {1}. Stell in {0} die Tonausgabe auf „Standard“.</value>
+  </data>
+  <data name="WindowsTooOld" xml:space="preserve">
+    <value>Dein Windows ist zu alt für Zwei Boxen. Installiere die neuesten Updates und starte den PC dann neu.</value>
+  </data>
+  <data name="CaptureFailed" xml:space="preserve">
+    <value>Der Ton vom PC lässt sich nicht abgreifen. Starte den PC neu und schalte dann wieder ein.</value>
+  </data>
+  <data name="CaptureLost" xml:space="preserve">
+    <value>Der Ton vom PC kommt nicht mehr an. Schalte neu ein.</value>
+  </data>
+  <data name="CallMode" xml:space="preserve">
+    <value>Box {0} ist im Telefonmodus und klingt deshalb leise. Beende Programme wie Teams oder Zoom und schalte dann neu ein.</value>
+  </data>
+  <data name="SpeakerUnreachable" xml:space="preserve">
+    <value>Box {0} lässt sich nicht ansteuern. Schalte sie aus und wieder ein und drück dann auf „Einschalten“.</value>
+  </data>
+  <data name="SpeakerLost" xml:space="preserve">
+    <value>Box {0} hat die Verbindung verloren. Schalte sie aus und wieder ein und drück dann auf „Einschalten“.</value>
+  </data>
+  <data name="OutputNotSwitched" xml:space="preserve">
+    <value>Die Tonausgabe lässt sich nicht umstellen. Wähle in den Soundeinstellungen bei „Ausgabe“ das Gerät „{0}“ und schalte dann neu ein.</value>
+  </data>
+</root>

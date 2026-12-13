@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows.Threading;
 using NAudio.CoreAudioApi;
@@ -12,16 +11,14 @@ enum Phase { Off, Starting, Calibrating, Synced, Failed }
 /// <param name="CanPlay">A click plays a short sound on this box.</param>
 sealed record SpeakerCard(int Number, string? Name, bool CanPlay)
 {
-    public string Title => $"Box {Number}";
-    public string Detail => Name ?? "nicht verbunden";
+    public string Title => string.Format(Strings.Speaker, Number);
+    public string Detail => Name ?? Strings.NotConnected;
     public bool IsConnected => Name != null;
 }
 
 sealed class Model : INotifyPropertyChanged
 {
-    private const string MicrophoneBlocked = "Zwei Boxen hört über das Mikrofon nichts. Erlaube in den Einstellungen, dass Desktop-Apps das Mikrofon benutzen dürfen, und gleiche dann neu ab.";
     private const string AppVolumeSettings = "ms-settings:apps-volume";
-    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
 
     private readonly MMDeviceEnumerator enumerator = new();
     private readonly MMDeviceNotificationClient deviceChanges;
@@ -55,12 +52,12 @@ sealed class Model : INotifyPropertyChanged
     public bool HasPair => speakers.Count >= 2;
     public bool NeedsSpeakers => !HasPair;
     public bool IsOn => takeover != null;
-    public string PowerText => IsOn ? "Ausschalten" : "Einschalten";
+    public string PowerText => IsOn ? Strings.TurnOff : Strings.TurnOn;
     public bool IsBusy => phase is Phase.Starting or Phase.Calibrating;
-    public string BusyText => phase == Phase.Starting ? "Starte …" : "Gleiche die Boxen ab. Bitte kurz leise sein.";
+    public string BusyText => phase == Phase.Starting ? Strings.Starting : Strings.Syncing;
     public bool IsSynced => phase == Phase.Synced;
     public string SyncedText => result is { } r
-        ? $"Box {(r.OffsetMs >= 0 ? 2 : 1)} war {Math.Abs(r.OffsetMs).ToString("0.0", German)} ms später. Box {(r.OffsetMs >= 0 ? 1 : 2)} wartet jetzt genau so lange."
+        ? string.Format(Strings.SyncResult, r.OffsetMs >= 0 ? 2 : 1, Math.Abs(r.OffsetMs), r.OffsetMs >= 0 ? 1 : 2)
         : "";
     public bool IsFailed => phase == Phase.Failed;
     public string FailureText => problem?.Message ?? "";
@@ -82,7 +79,7 @@ sealed class Model : INotifyPropertyChanged
         }
     }
 
-    public string FineTuneText => (fineTuneMs >= 0 ? "+" : "") + fineTuneMs.ToString("0.0", German) + " ms";
+    public string FineTuneText => (fineTuneMs >= 0 ? "+" : "") + fineTuneMs.ToString("0.0") + " ms";
 
     public double Volume
     {
@@ -106,11 +103,10 @@ sealed class Model : INotifyPropertyChanged
         SetPhase(Phase.Starting);
         try
         {
-            var sink = Devices.Sink(enumerator) ?? throw new Problem(
-                "Zwei Boxen braucht einen Tonausgang im PC, zum Beispiel die eingebauten Lautsprecher. Steck Kopfhörer in die Kopfhörerbuchse und schalte dann ein.");
+            var sink = Devices.Sink(enumerator) ?? throw new Problem(Strings.NoSink);
             takeover = new AudioTakeover(enumerator, sink, Devices.Microphone(enumerator), pair);
             takeover.VolumeKeysChanged += level => Volume = level;
-            takeover.SinkLost += () => Fail(new Problem("Der Tonausgang im PC ist nicht mehr da. Drück noch mal auf „Einschalten“."));
+            takeover.SinkLost += () => Fail(new Problem(Strings.SinkLost));
             takeover.SetVolume((float)volume);
             Changed();
             var started = await Router.StartAsync(pair, e => dispatcher.BeginInvoke(() =>
@@ -146,7 +142,7 @@ sealed class Model : INotifyPropertyChanged
     {
         Log.Error("Failed", e);
         Stop();
-        Show(e as Problem ?? new Problem("Etwas hat nicht geklappt. Schalte bitte neu ein."));
+        Show(e as Problem ?? new Problem(Strings.SomethingFailed));
     }
 
     public async Task Calibrate()
@@ -185,10 +181,10 @@ sealed class Model : INotifyPropertyChanged
                 WarnAboutDirectPlayers();
                 break;
             case Calibration.Outcome.Drifting:
-                Show(new Problem("Die Boxen laufen noch auseinander. Warte eine Minute und gleich dann neu ab."));
+                Show(new Problem(Strings.Drifting));
                 break;
             default:
-                Show(new Problem("Das Mikrofon hat nicht beide Boxen gehört. Stell sie näher an den PC oder dreh lauter und gleich neu ab."));
+                Show(new Problem(Strings.NotHeard));
                 break;
         }
     }
@@ -200,7 +196,7 @@ sealed class Model : INotifyPropertyChanged
     {
         const int attempts = 4;
         var microphone = Devices.Microphone(enumerator)
-            ?? throw new Problem("Kein Mikrofon gefunden. Schließ ein Mikrofon oder eine Webcam an und gleiche dann neu ab.");
+            ?? throw new Problem(Strings.NoMicrophone);
         SetPhase(Phase.Calibrating);
         for (int i = 0; !r.IsFlowing; i++)
         {
@@ -208,8 +204,8 @@ sealed class Model : INotifyPropertyChanged
             {
                 var silent = r.SilentSpeakers.ToList();
                 throw new Problem(silent.Count == 1
-                    ? $"Box {silent[0]} nimmt keinen Ton an. Schalte sie aus und wieder ein."
-                    : "Die Boxen nehmen keinen Ton an. Schalte sie aus und wieder ein.");
+                    ? string.Format(Strings.SpeakerSilent, silent[0])
+                    : Strings.SpeakersSilent);
             }
             await Task.Delay(200, token);
         }
@@ -222,7 +218,7 @@ sealed class Model : INotifyPropertyChanged
             using var recorder = StartMicrophone(microphone);
             // Starting the microphone briefly stalls the Bluetooth output, and the offset moves for a few seconds afterwards.
             await Task.Delay(4000, token);
-            if (recorder.Peak() == 0) throw new Problem(MicrophoneBlocked, "ms-settings:privacy-microphone");
+            if (recorder.Peak() == 0) throw new Problem(Strings.MicrophoneBlocked, "ms-settings:privacy-microphone");
 
             Calibration.Outcome outcome = new Calibration.Outcome.NotHeard();
             for (int attempt = 1; attempt <= attempts; attempt++)
@@ -259,8 +255,8 @@ sealed class Model : INotifyPropertyChanged
         {
             Log.Error("Microphone", e);
             throw e.HResult == MicRecorder.AccessDenied
-                ? new Problem(MicrophoneBlocked, "ms-settings:privacy-microphone")
-                : new Problem("Das Mikrofon lässt sich nicht starten.");
+                ? new Problem(Strings.MicrophoneBlocked, "ms-settings:privacy-microphone")
+                : new Problem(Strings.MicrophoneFailed);
         }
     }
 
@@ -311,7 +307,7 @@ sealed class Model : INotifyPropertyChanged
         {
             var (speaker, app) = direct[0];
             Log.Write($"{app} plays on box {speaker} directly");
-            Show(new Problem($"{app} spielt direkt auf Box {speaker}. Stell in {app} die Tonausgabe auf „Standard“.", AppVolumeSettings));
+            Show(new Problem(string.Format(Strings.DirectPlayer, app, speaker), AppVolumeSettings));
         }
         else if (direct.Count == 0 && phase == Phase.Failed && problem?.SettingsLink == AppVolumeSettings)
         {

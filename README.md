@@ -49,7 +49,7 @@ Needs Swift 5.10 or later (Xcode or the Command Line Tools).
 
 ## Windows
 
-`windows/` holds a port in C# with NAudio. It hasn't run on a real Windows PC yet and only speaks German so far.
+`windows/` holds a port in C# with NAudio. It speaks English and German like the Mac app, but hasn't run on a real Windows PC yet.
 
 ## License
 

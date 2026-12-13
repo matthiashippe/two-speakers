@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tagline" xml:space="preserve">
+    <value>Plays your PC's sound on two Bluetooth speakers at once.</value>
+  </data>
+  <data name="Speaker" xml:space="preserve">
+    <value>Speaker {0}</value>
+  </data>
+  <data name="NotConnected" xml:space="preserve">
+    <value>not connected</value>
+  </data>
+  <data name="PlaySoundOn" xml:space="preserve">
+    <value>Play a sound on {0}</value>
+  </data>
+  <data name="IdentifyHint" xml:space="preserve">
+    <value>Click a speaker to hear which one it is.</value>
+  </data>
+  <data name="ConnectSpeakers" xml:space="preserve">
+    <value>Connect two Bluetooth speakers to your PC.</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>Open Bluetooth Settings</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>Turn On</value>
+  </data>
+  <data name="TurnOff" xml:space="preserve">
+    <value>Turn Off</value>
+  </data>
+  <data name="Starting" xml:space="preserve">
+    <value>Starting …</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Syncing the speakers. Please keep quiet for a moment.</value>
+  </data>
+  <data name="InSync" xml:space="preserve">
+    <value>Both speakers play in sync</value>
+  </data>
+  <data name="SyncResult" xml:space="preserve">
+    <value>Speaker {0} was {1:0.0} ms behind. Speaker {2} now waits just as long.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="SyncAgain" xml:space="preserve">
+    <value>Sync Again</value>
+  </data>
+  <data name="FineTuning" xml:space="preserve">
+    <value>Fine-Tuning</value>
+  </data>
+  <data name="EchoHint" xml:space="preserve">
+    <value>Still hear an echo? Move the slider until it's gone.</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="OpenLog" xml:space="preserve">
+    <value>Open Log</value>
+  </data>
+  <data name="CantStart" xml:space="preserve">
+    <value>Zwei Boxen can't start. You'll find the details in {0}.</value>
+  </data>
+  <data name="MicrophoneBlocked" xml:space="preserve">
+    <value>Zwei Boxen can't hear anything through the microphone. In Settings, let desktop apps access your microphone, then sync again.</value>
+  </data>
+  <data name="NoSink" xml:space="preserve">
+    <value>Zwei Boxen needs a sound output in your PC, such as the built-in speakers. Plug headphones into the headphone jack, then turn it on.</value>
+  </data>
+  <data name="SinkLost" xml:space="preserve">
+    <value>Your PC's sound output is gone. Click “Turn On” again.</value>
+  </data>
+  <data name="SomethingFailed" xml:space="preserve">
+    <value>Something went wrong. Please turn it on again.</value>
+  </data>
+  <data name="Drifting" xml:space="preserve">
+    <value>The speakers are still drifting apart. Wait a minute, then sync again.</value>
+  </data>
+  <data name="NotHeard" xml:space="preserve">
+    <value>The microphone didn't hear both speakers. Move them closer to the PC or turn them up, then sync again.</value>
+  </data>
+  <data name="NoMicrophone" xml:space="preserve">
+    <value>No microphone found. Connect a microphone or webcam, then sync again.</value>
+  </data>
+  <data name="SpeakerSilent" xml:space="preserve">
+    <value>Speaker {0} doesn't take any sound. Turn it off and on again.</value>
+  </data>
+  <data name="SpeakersSilent" xml:space="preserve">
+    <value>The speakers don't take any sound. Turn them off and on again.</value>
+  </data>
+  <data name="MicrophoneFailed" xml:space="preserve">
+    <value>The microphone doesn't start.</value>
+  </data>
+  <data name="DirectPlayer" xml:space="preserve">
+    <value>{0} plays directly on Speaker {1}. In {0}, set the sound output to “Default”.</value>
+  </data>
+  <data name="WindowsTooOld" xml:space="preserve">
+    <value>Your version of Windows is too old for Zwei Boxen. Install the latest updates, then restart your PC.</value>
+  </data>
+  <data name="CaptureFailed" xml:space="preserve">
+    <value>Your PC's sound can't be captured. Restart your PC, then turn Zwei Boxen on again.</value>
+  </data>
+  <data name="CaptureLost" xml:space="preserve">
+    <value>Your PC's sound stopped coming through. Please turn it on again.</value>
+  </data>
+  <data name="CallMode" xml:space="preserve">
+    <value>Speaker {0} is in call mode, so it sounds quiet. Close apps like Teams or Zoom, then turn Zwei Boxen on again.</value>
+  </data>
+  <data name="SpeakerUnreachable" xml:space="preserve">
+    <value>Speaker {0} doesn't respond. Turn it off and on again, then click “Turn On”.</value>
+  </data>
+  <data name="SpeakerLost" xml:space="preserve">
+    <value>Speaker {0} lost its connection. Turn it off and on again, then click “Turn On”.</value>
+  </data>
+  <data name="OutputNotSwitched" xml:space="preserve">
+    <value>The sound output can't be switched. In Sound settings under “Output”, choose “{0}”, then turn Zwei Boxen on again.</value>
+  </data>
+</root>

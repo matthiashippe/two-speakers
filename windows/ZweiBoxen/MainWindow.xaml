@@ -8,7 +8,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
         <StackPanel Margin="36,24,36,16">
             <TextBlock Text="Zwei Boxen" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center" />
-            <TextBlock Text="Spielt den Ton vom PC auf zwei Bluetooth-Boxen gleichzeitig." Foreground="{StaticResource Secondary}"
+            <TextBlock Text="{x:Static local:Strings.Tagline}" Foreground="{StaticResource Secondary}"
                        Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" />
 
             <ItemsControl ItemsSource="{Binding Cards}" Margin="-8,20,-8,0" Focusable="False">
@@ -20,7 +20,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button Style="{StaticResource SpeakerCard}" Margin="8,0" Click="Identify" IsEnabled="{Binding CanPlay}"
-                                AutomationProperties.Name="{Binding Title, StringFormat=Ton auf {0} abspielen}">
+                                AutomationProperties.Name="{Binding Title, StringFormat={x:Static local:Strings.PlaySoundOn}}">
                             <StackPanel>
                                 <local:Icon FontFamily="{StaticResource Icons}" Text="&#xE7F5;" FontSize="40" HorizontalAlignment="Center">
                                     <local:Icon.Style>
@@ -42,12 +42,12 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBlock Text="Klick auf eine Box, um zu hören, welche es ist." FontSize="12" Foreground="{StaticResource Secondary}"
+            <TextBlock Text="{x:Static local:Strings.IdentifyHint}" FontSize="12" Foreground="{StaticResource Secondary}"
                        HorizontalAlignment="Center" Margin="0,8,0,0" Visibility="{Binding IsOn, Converter={StaticResource Visible}}" />
 
             <StackPanel Margin="0,20,0,0" Visibility="{Binding NeedsSpeakers, Converter={StaticResource Visible}}">
-                <TextBlock Text="Verbinde zwei Bluetooth-Boxen mit dem PC." HorizontalAlignment="Center" />
-                <Button Style="{StaticResource Pill}" Content="Bluetooth-Einstellungen öffnen" Click="OpenBluetooth" HorizontalAlignment="Center" Margin="0,12,0,0" />
+                <TextBlock Text="{x:Static local:Strings.ConnectSpeakers}" HorizontalAlignment="Center" />
+                <Button Style="{StaticResource Pill}" Content="{x:Static local:Strings.OpenBluetoothSettings}" Click="OpenBluetooth" HorizontalAlignment="Center" Margin="0,12,0,0" />
             </StackPanel>
 
             <StackPanel Margin="0,20,0,0" Visibility="{Binding HasPair, Converter={StaticResource Visible}}">
@@ -78,7 +78,7 @@
                     <StackPanel VerticalAlignment="Center" Visibility="{Binding IsSynced, Converter={StaticResource Visible}}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <local:Icon FontFamily="{StaticResource Icons}" Text="&#xE73E;" FontSize="18" Foreground="{StaticResource Good}" VerticalAlignment="Center" />
-                            <TextBlock Text="Beide Boxen spielen gleichzeitig" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource Good}" Margin="8,0,0,0" />
+                            <TextBlock Text="{x:Static local:Strings.InSync}" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource Good}" Margin="8,0,0,0" />
                         </StackPanel>
                         <TextBlock Text="{Binding SyncedText}" FontSize="13" Foreground="{StaticResource Secondary}" Margin="0,6,0,0"
                                    TextWrapping="Wrap" TextAlignment="Center" />
@@ -90,7 +90,7 @@
                             <Run FontFamily="{StaticResource Icons}" Text="&#xE7BA;" />
                             <Run Text="{Binding FailureText, Mode=OneWay}" />
                         </TextBlock>
-                        <Button Style="{StaticResource Pill}" Content="Einstellungen öffnen" Click="OpenSettings" HorizontalAlignment="Center" Margin="0,12,0,0"
+                        <Button Style="{StaticResource Pill}" Content="{x:Static local:Strings.OpenSettings}" Click="OpenSettings" HorizontalAlignment="Center" Margin="0,12,0,0"
                                 Visibility="{Binding HasSettingsLink, Converter={StaticResource Visible}}" />
                     </StackPanel>
                 </Grid>
@@ -98,34 +98,34 @@
                 <Border Background="{StaticResource Card}" CornerRadius="16" Padding="18" Margin="0,10,0,0"
                         Visibility="{Binding IsOn, Converter={StaticResource Visible}}">
                     <StackPanel>
-                        <Button Style="{StaticResource Pill}" Click="Calibrate" IsEnabled="{Binding CanCalibrate}" AutomationProperties.Name="Neu abgleichen">
+                        <Button Style="{StaticResource Pill}" Click="Calibrate" IsEnabled="{Binding CanCalibrate}" AutomationProperties.Name="{x:Static local:Strings.SyncAgain}">
                             <StackPanel Orientation="Horizontal">
                                 <local:Icon FontFamily="{StaticResource Icons}" Text="&#xE72C;" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="Neu abgleichen" />
+                                <TextBlock Text="{x:Static local:Strings.SyncAgain}" />
                             </StackPanel>
                         </Button>
 
                         <DockPanel Margin="0,16,0,2">
                             <TextBlock DockPanel.Dock="Right" Text="{Binding FineTuneText}" Foreground="{StaticResource Secondary}" Typography.NumeralAlignment="Tabular" />
-                            <TextBlock Text="Feinjustierung" />
+                            <TextBlock Text="{x:Static local:Strings.FineTuning}" />
                         </DockPanel>
                         <Slider Minimum="-20" Maximum="20" TickFrequency="0.5" IsSnapToTickEnabled="True" SmallChange="0.5" LargeChange="1"
-                                Value="{Binding FineTuneMs}" AutomationProperties.Name="Feinjustierung" />
-                        <TextBlock Text="Hörst du noch ein Echo? Schieb den Regler, bis es weg ist." FontSize="12" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" />
+                                Value="{Binding FineTuneMs}" AutomationProperties.Name="{x:Static local:Strings.FineTuning}" />
+                        <TextBlock Text="{x:Static local:Strings.EchoHint}" FontSize="12" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" />
 
-                        <TextBlock Text="Lautstärke" Margin="0,16,0,2" />
+                        <TextBlock Text="{x:Static local:Strings.Volume}" Margin="0,16,0,2" />
                         <DockPanel>
                             <local:Icon DockPanel.Dock="Left" FontFamily="{StaticResource Icons}" Text="&#xE992;" Foreground="{StaticResource Secondary}" VerticalAlignment="Center" />
                             <local:Icon DockPanel.Dock="Right" FontFamily="{StaticResource Icons}" Text="&#xE995;" Foreground="{StaticResource Secondary}" VerticalAlignment="Center" />
                             <Slider Minimum="0" Maximum="1" SmallChange="0.02" LargeChange="0.1" Value="{Binding Volume}" Margin="10,0"
-                                    AutomationProperties.Name="Lautstärke" />
+                                    AutomationProperties.Name="{x:Static local:Strings.Volume}" />
                         </DockPanel>
                     </StackPanel>
                 </Border>
             </StackPanel>
 
             <TextBlock HorizontalAlignment="Center" Margin="0,16,0,0" FontSize="12">
-                <Hyperlink Click="OpenLog" Foreground="{StaticResource Secondary}">Protokoll öffnen</Hyperlink>
+                <Hyperlink Click="OpenLog" Foreground="{StaticResource Secondary}"><Run Text="{x:Static local:Strings.OpenLog}" /></Hyperlink>
             </TextBlock>
         </StackPanel>
     </ScrollViewer>

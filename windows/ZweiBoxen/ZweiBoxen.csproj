@@ -10,6 +10,7 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <NeutralLanguage>en</NeutralLanguage>
     <ApplicationIcon>ZweiBoxen.ico</ApplicationIcon>
     <Product>Zwei Boxen</Product>
     <Version>1.0.0</Version>
@@ -17,5 +18,9 @@
   <ItemGroup>
     <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
     <ProjectReference Include="..\ZweiBoxen.Core\ZweiBoxen.Core.csproj" />
+    <EmbeddedResource Update="Strings.resx" StronglyTypedLanguage="CSharp" StronglyTypedClassName="Strings"
+                      StronglyTypedNamespace="ZweiBoxen" StronglyTypedFileName="$(IntermediateOutputPath)Strings.cs" PublicClass="true" />
   </ItemGroup>
+  <!-- XAML that references local types makes WPF compile a temporary copy of this project, which skips ResGen and would miss the Strings class. -->
+  <Target Name="GenerateStringsBeforeCompile" BeforeTargets="CoreCompile" DependsOnTargets="PrepareResourceNames;CoreResGen" />
 </Project>

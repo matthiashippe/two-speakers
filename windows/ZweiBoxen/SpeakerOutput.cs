@@ -28,7 +28,7 @@ sealed class SpeakerOutput : IDisposable
             if (mix.SampleRate < 32000 || mix.Channels < 2)
             {
                 Log.Write($"Box {number} in call mode: {mix}");
-                throw new Problem($"Box {number} ist im Telefonmodus und klingt deshalb leise. Beende Programme wie Teams oder Zoom und schalte dann neu ein.");
+                throw new Problem(string.Format(Strings.CallMode, number));
             }
             channels = mix.Channels;
             client.Initialize(AudioClientShareMode.Shared,
@@ -43,7 +43,7 @@ sealed class SpeakerOutput : IDisposable
         {
             client.Dispose();
             Log.Error($"Box {number}", e);
-            throw new Problem($"Box {number} lässt sich nicht ansteuern. Schalte sie aus und wieder ein und drück dann auf „Einschalten“.");
+            throw new Problem(string.Format(Strings.SpeakerUnreachable, number));
         }
         catch
         {
@@ -101,7 +101,7 @@ sealed class SpeakerOutput : IDisposable
         catch (Exception e)
         {
             Log.Error($"Box {Number}", e);
-            if (running) failed(new Problem($"Box {Number} hat die Verbindung verloren. Schalte sie aus und wieder ein und drück dann auf „Einschalten“."));
+            if (running) failed(new Problem(string.Format(Strings.SpeakerLost, Number)));
         }
         finally
         {

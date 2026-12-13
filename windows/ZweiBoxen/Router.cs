@@ -16,7 +16,6 @@ namespace ZweiBoxen;
 sealed class Router : IDisposable
 {
     public const int CaptureRate = 48000;
-    private const string CaptureFailed = "Der Ton vom PC lässt sich nicht abgreifen. Starte den PC neu und schalte dann wieder ein.";
 
     private readonly WasapiRecorder capture;
     private readonly CaptureRing ring;
@@ -37,7 +36,7 @@ sealed class Router : IDisposable
     public static async Task<Router> StartAsync(IReadOnlyList<AudioEndpoint> speakers, Action<Exception> failed)
     {
         if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
-            throw new Problem("Dein Windows ist zu alt für Zwei Boxen. Installiere die neuesten Updates und starte den PC dann neu.");
+            throw new Problem(Strings.WindowsTooOld);
         var builder = new WasapiRecorderBuilder()
             .WithProcessLoopback((uint)Environment.ProcessId, ProcessLoopbackMode.ExcludeTargetProcessTree)
             // The process-loopback device has no mix format of its own.
@@ -51,7 +50,7 @@ sealed class Router : IDisposable
         catch (Exception e)
         {
             Log.Error($"Process loopback on Windows {Environment.OSVersion.Version}", e);
-            throw new Problem(CaptureFailed);
+            throw new Problem(Strings.CaptureFailed);
         }
 
         var ring = new CaptureRing(CaptureRate, Now());
@@ -73,7 +72,7 @@ sealed class Router : IDisposable
         {
             if (e.Exception == null) return;
             Log.Error("Capture", e.Exception);
-            failed(new Problem("Der Ton vom PC kommt nicht mehr an. Schalte neu ein."));
+            failed(new Problem(Strings.CaptureLost));
         };
         try
         {
@@ -83,7 +82,7 @@ sealed class Router : IDisposable
         {
             router.Dispose();
             Log.Error("Capture start", e);
-            throw new Problem(CaptureFailed);
+            throw new Problem(Strings.CaptureFailed);
         }
         foreach (var output in outputs) output.Start();
         return router;
