@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Zum Abgleichen hört die App kurz zu, wann der Ton aus jeder Box kommt.";
+"NSAudioCaptureUsageDescription" = "Die App spielt den Ton vom Mac auf beiden Boxen ab.";
