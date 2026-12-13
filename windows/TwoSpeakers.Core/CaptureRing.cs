@@ -1,4 +1,4 @@
-namespace ZweiBoxen.Core;
+namespace TwoSpeakers.Core;
 
 /// <summary>
 /// The captured system audio as one stereo timeline that both speaker feeds read from. One writer, any number

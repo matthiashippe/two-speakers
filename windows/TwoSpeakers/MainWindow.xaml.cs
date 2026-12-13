@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 public partial class MainWindow : Window
 {

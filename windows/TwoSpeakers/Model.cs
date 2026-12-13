@@ -2,9 +2,9 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Windows.Threading;
 using NAudio.CoreAudioApi;
-using ZweiBoxen.Core;
+using TwoSpeakers.Core;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 enum Phase { Off, Starting, Calibrating, Synced, Failed }
 

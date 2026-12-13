@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using NAudio.CoreAudioApi;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 /// <summary>
 /// Switches the Windows default audio device. The interface is undocumented, but it has been stable since

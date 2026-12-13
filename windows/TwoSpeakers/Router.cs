@@ -5,9 +5,9 @@ using System.Runtime.InteropServices;
 using NAudio.CoreAudioApi;
 using NAudio.CoreAudioApi.Interfaces;
 using NAudio.Wave;
-using ZweiBoxen.Core;
+using TwoSpeakers.Core;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 /// <summary>
 /// Captures all system audio except this app's own output (so the speakers' streams and chirps never feed back)
@@ -131,7 +131,7 @@ sealed class Router : IDisposable
 
     /// <summary>
     /// Apps that play straight to a speaker (an output chosen in the app or in the Windows volume mixer): process
-    /// loopback captures them too, so they sound undelayed on that box next to the copy Zwei Boxen plays.
+    /// loopback captures them too, so they sound undelayed on that box next to the copy Two Speakers plays.
     /// </summary>
     public List<(int Speaker, string App)> DirectPlayers()
     {

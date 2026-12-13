@@ -11,6 +11,6 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
-    <ProjectReference Include="..\ZweiBoxen.Core\ZweiBoxen.Core.csproj" />
+    <ProjectReference Include="..\TwoSpeakers.Core\TwoSpeakers.Core.csproj" />
   </ItemGroup>
 </Project>

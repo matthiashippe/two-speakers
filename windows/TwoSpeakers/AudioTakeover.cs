@@ -2,10 +2,10 @@ using System.IO;
 using System.Text.Json;
 using NAudio.CoreAudioApi;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 /// <summary>
-/// Keeps the original sound from playing undelayed while Zwei Boxen runs: other apps play to the default output,
+/// Keeps the original sound from playing undelayed while Two Speakers runs: other apps play to the default output,
 /// which becomes a muted endpoint inside the PC, while process loopback still captures them at full level.
 /// Everything it changes is saved to disk first, so a crash is undone at the next start.
 /// </summary>

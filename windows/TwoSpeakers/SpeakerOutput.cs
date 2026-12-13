@@ -1,9 +1,9 @@
 using System.Runtime.InteropServices;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
-using ZweiBoxen.Core;
+using TwoSpeakers.Core;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 /// <summary>Plays one speaker's feed through its own event-driven WASAPI stream on a real-time thread.</summary>
 sealed class SpeakerOutput : IDisposable

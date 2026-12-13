@@ -24,3 +24,4 @@
 "The Mac's sound can't be captured (error %lld)." = "Der Mac-Ton lässt sich nicht abgreifen (Fehler %lld).";
 "The speakers can't be combined (error %lld)." = "Die Boxen lassen sich nicht zusammenschalten (Fehler %lld).";
 "Playback doesn't start (error %lld)." = "Die Wiedergabe startet nicht (Fehler %lld).";
+"Two Speakers" = "Zwei Boxen";

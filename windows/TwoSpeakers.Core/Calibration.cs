@@ -1,6 +1,6 @@
 using NAudio.Dsp;
 
-namespace ZweiBoxen.Core;
+namespace TwoSpeakers.Core;
 
 /// <summary>
 /// Measures how much later the second speaker plays than the first: each speaker gets its own chirp

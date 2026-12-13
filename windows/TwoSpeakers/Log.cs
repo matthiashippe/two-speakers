@@ -1,11 +1,11 @@
 using System.IO;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
-/// <summary>Appends to %LOCALAPPDATA%\ZweiBoxen\log.txt, because the first tests run on someone else's PC.</summary>
+/// <summary>Appends to %LOCALAPPDATA%\TwoSpeakers\log.txt, because the first tests run on someone else's PC.</summary>
 static class Log
 {
-    public static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ZweiBoxen");
+    public static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TwoSpeakers");
     public static readonly string FilePath = Path.Combine(Folder, "log.txt");
     private static readonly Lock Gate = new();
 

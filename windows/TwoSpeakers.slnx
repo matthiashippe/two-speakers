@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TwoSpeakers.Core.Tests/TwoSpeakers.Core.Tests.csproj" />
+  <Project Path="TwoSpeakers.Core/TwoSpeakers.Core.csproj" />
+  <Project Path="TwoSpeakers/TwoSpeakers.csproj" />
+</Solution>

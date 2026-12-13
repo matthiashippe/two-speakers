@@ -9,15 +9,15 @@ enum Main {
       return
     }
     #endif
-    ZweiBoxenApp.main()
+    TwoSpeakersApp.main()
   }
 }
 
-struct ZweiBoxenApp: App {
+struct TwoSpeakersApp: App {
   @StateObject private var model = Model()
 
   var body: some Scene {
-    Window("Zwei Boxen", id: "main") {
+    Window("Two Speakers", id: "main") {
       ContentView()
         .environmentObject(model)
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
@@ -36,7 +36,7 @@ struct ContentView: View {
     VStack(spacing: 24) {
       VStack(spacing: 10) {
         AppIcon().frame(width: 72, height: 72)
-        Text("Zwei Boxen").font(.largeTitle.weight(.bold))
+        Text("Two Speakers").font(.largeTitle.weight(.bold))
         Text("Plays your Mac's sound on two Bluetooth speakers at once.")
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)

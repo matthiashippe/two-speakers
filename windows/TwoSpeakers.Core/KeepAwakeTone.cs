@@ -1,4 +1,4 @@
-namespace ZweiBoxen.Core;
+namespace TwoSpeakers.Core;
 
 /// <summary>
 /// A quiet 20 Hz tone, below what small speakers can reproduce. Some speakers mute their amplifier during

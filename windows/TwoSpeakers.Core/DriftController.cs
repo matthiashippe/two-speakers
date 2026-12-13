@@ -1,4 +1,4 @@
-namespace ZweiBoxen.Core;
+namespace TwoSpeakers.Core;
 
 /// <summary>
 /// PipeWire's delay-locked loop (spa/utils/dll.h): turns the latency error of one speaker into a resampling

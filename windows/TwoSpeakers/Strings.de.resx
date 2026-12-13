@@ -12,6 +12,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Zwei Boxen</value>
+  </data>
   <data name="Tagline" xml:space="preserve">
     <value>Spielt den Ton vom PC auf zwei Bluetooth-Boxen gleichzeitig.</value>
   </data>

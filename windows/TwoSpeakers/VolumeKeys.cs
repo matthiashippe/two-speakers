@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Windows.Threading;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 /// <summary>
 /// Takes the volume keys before Windows sees them. Windows would apply them to the muted default output and

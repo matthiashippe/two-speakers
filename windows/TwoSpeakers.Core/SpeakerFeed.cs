@@ -1,6 +1,6 @@
 using NAudio.Dsp;
 
-namespace ZweiBoxen.Core;
+namespace TwoSpeakers.Core;
 
 /// <summary>
 /// Turns the capture timeline into one speaker's output: delays it, resamples it to the speaker's rate, keeps the

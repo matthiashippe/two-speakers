@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using NAudio.CoreAudioApi;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 public partial class App : Application
 {
@@ -12,7 +12,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        showWindow = new EventWaitHandle(false, EventResetMode.AutoReset, "ZweiBoxen", out bool first);
+        showWindow = new EventWaitHandle(false, EventResetMode.AutoReset, "TwoSpeakers", out bool first);
         if (!first)
         {
             // This process was just started by the user, so it may hand the foreground to the running one.
@@ -37,7 +37,7 @@ public partial class App : Application
         catch (Exception ex)
         {
             Log.Error("Start", ex);
-            MessageBox.Show(string.Format(Strings.CantStart, Log.FilePath), "Zwei Boxen");
+            MessageBox.Show(string.Format(Strings.CantStart, Log.FilePath), Strings.AppName);
             Shutdown();
             return;
         }

@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="ZweiBoxen.Core.Tests/ZweiBoxen.Core.Tests.csproj" />
-  <Project Path="ZweiBoxen.Core/ZweiBoxen.Core.csproj" />
-  <Project Path="ZweiBoxen/ZweiBoxen.csproj" />
-</Solution>

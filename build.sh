@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds "Zwei Boxen.app" and a zip for handing over.
+# Builds "Two Speakers.app" and a zip for handing over.
 #   ./build.sh            release build, signed with the first Developer ID (else Apple Development, else ad hoc)
 #   ./build.sh snapshots  renders every screen in German and English to build/snapshots and refreshes the app icon
 # Notarizes when NOTARY_KEY_ID, NOTARY_ISSUER_ID and NOTARY_KEY_PATH (an App Store Connect API key) are set.
@@ -10,19 +10,19 @@ mode=${1:-release}
 config=release; [[ $mode == snapshots ]] && config=debug
 swift build -c $config
 
-app="build/Zwei Boxen.app"
+app="build/Two Speakers.app"
 rm -rf build && mkdir -p "$app/Contents/MacOS"
-cp .build/$config/ZweiBoxen "$app/Contents/MacOS/"
+cp .build/$config/TwoSpeakers "$app/Contents/MacOS/"
 cp -R Resources/ "$app/Contents/Resources/"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Zwei Boxen</string>
-  <key>CFBundleDisplayName</key><string>Zwei Boxen</string>
-  <key>CFBundleIdentifier</key><string>eu.hippe.zweiboxen</string>
-  <key>CFBundleExecutable</key><string>ZweiBoxen</string>
+  <key>CFBundleName</key><string>Two Speakers</string>
+  <key>CFBundleDisplayName</key><string>Two Speakers</string>
+  <key>CFBundleIdentifier</key><string>eu.hippe.twospeakers</string>
+  <key>CFBundleExecutable</key><string>TwoSpeakers</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>en</string><string>de</string></array>
@@ -52,7 +52,7 @@ if [[ $mode == snapshots ]]; then
     sips -z $((size * 2)) $((size * 2)) build/snapshots/de/icon-1024.png --out $iconset/icon_${size}x${size}@2x.png >/dev/null
   done
   iconutil -c icns $iconset -o Resources/AppIcon.icns
-  echo "Fertig: build/snapshots"
+  echo "Done: build/snapshots"
   exit
 fi
 
@@ -60,13 +60,13 @@ fi
 identities=$(security find-identity -v -p codesigning)
 identity=$(awk -F'"' '/Developer ID Application/ {print $2; exit}' <<<"$identities")
 [[ -z $identity ]] && identity=$(awk -F'"' '/Apple Development/ {print $2; exit}' <<<"$identities")
-codesign --force --options runtime --timestamp --entitlements ZweiBoxen.entitlements --sign "${identity:--}" "$app"
+codesign --force --options runtime --timestamp --entitlements TwoSpeakers.entitlements --sign "${identity:--}" "$app"
 
-zip="build/Zwei Boxen.zip"
+zip="build/Two Speakers.zip"
 ditto -c -k --keepParent "$app" "$zip"
 if [[ $identity == "Developer ID Application"* && -n ${NOTARY_KEY_ID:-} ]]; then
   xcrun notarytool submit "$zip" --key "$NOTARY_KEY_PATH" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" --wait
   xcrun stapler staple "$app"
   rm "$zip" && ditto -c -k --keepParent "$app" "$zip"
 fi
-echo "Fertig: $app"
+echo "Done: $app"

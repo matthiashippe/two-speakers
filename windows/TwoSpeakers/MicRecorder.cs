@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 /// <summary>Records the PC's own microphone, mono at 48 kHz, for the calibration.</summary>
 sealed class MicRecorder : IDisposable

@@ -1,6 +1,6 @@
-using ZweiBoxen.Core;
+using TwoSpeakers.Core;
 
-namespace ZweiBoxen.Core.Tests;
+namespace TwoSpeakers.Core.Tests;
 
 public class SpeakerFeedTests
 {

@@ -72,7 +72,7 @@ final class Router {
 
     let description = CATapDescription(stereoGlobalTapButExcludeProcesses: [HAL.processObject(pid: getpid())].filter { $0 != 0 })
     description.uuid = UUID()
-    description.name = "Zwei Boxen"
+    description.name = "Two Speakers"
     description.isPrivate = true
     description.muteBehavior = .muted
     var status = AudioHardwareCreateProcessTap(description, &tap)
@@ -82,8 +82,8 @@ final class Router {
       [kAudioSubDeviceUIDKey: speaker.uid, kAudioSubDeviceDriftCompensationKey: speaker == clock ? 0 : 1]
     }
     let config: [String: Any] = [
-      kAudioAggregateDeviceNameKey: "Zwei Boxen",
-      kAudioAggregateDeviceUIDKey: "zwei-boxen-\(UUID().uuidString)",
+      kAudioAggregateDeviceNameKey: "Two Speakers",
+      kAudioAggregateDeviceUIDKey: "two-speakers-\(UUID().uuidString)",
       kAudioAggregateDeviceIsPrivateKey: true,
       kAudioAggregateDeviceMainSubDeviceKey: clock.uid,
       kAudioAggregateDeviceSubDeviceListKey: [sub(first), sub(second)],

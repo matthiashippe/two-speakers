@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using NAudio.CoreAudioApi;
 
-namespace ZweiBoxen;
+namespace TwoSpeakers;
 
 /// <param name="AdapterId">Instance id of the driver behind the endpoint, e.g. "BTHENUM\..." for a Bluetooth speaker.</param>
 sealed record AudioEndpoint(MMDevice Device, string AdapterId, Guid Container, bool IsDefault)
